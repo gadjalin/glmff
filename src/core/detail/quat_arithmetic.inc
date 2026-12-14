@@ -19,6 +19,13 @@
     interface operator(/)
         module procedure CAT3(div_,QUAT_TYPE_FULL,_scalar)
     end interface operator(/)
+    interface operator(*)
+        module procedure CAT3(mul_,QUAT_TYPE_FULL,_int)
+        module procedure CAT(mul_int_,QUAT_TYPE_FULL)
+    end interface operator(*)
+    interface operator(/)
+        module procedure CAT3(div_,QUAT_TYPE_FULL,_int)
+    end interface operator(/)
 #else
 
 pure function CAT(pos_,QUAT_TYPE_FULL)(qua) result(res)
@@ -140,6 +147,36 @@ pure function CAT3(div_,QUAT_TYPE_FULL,_scalar)(lhs, scalar) result(res)
 
     res%w = lhs%w / scalar
     res%v = lhs%v / scalar
+end function
+
+pure function CAT3(mul_,QUAT_TYPE_FULL,_int)(a, b) result(res)
+    implicit none
+    type(QUAT_TYPE_FULL), intent(in) :: a
+    integer, intent(in) :: b
+    type(QUAT_TYPE_FULL) :: res
+
+    res%w = a%w * real(b, kind=SCALAR_TYPE_KIND)
+    res%v = a%v * real(b, kind=SCALAR_TYPE_KIND)
+end function
+
+pure function CAT(mul_int_,QUAT_TYPE_FULL)(a, b) result(res)
+    implicit none
+    integer, intent(in) :: a
+    type(QUAT_TYPE_FULL), intent(in) :: b
+    type(QUAT_TYPE_FULL) :: res
+
+    res%w = real(a, kind=SCALAR_TYPE_KIND) * b%w
+    res%v = real(a, kind=SCALAR_TYPE_KIND) * b%v
+end function
+
+pure function CAT3(div_,QUAT_TYPE_FULL,_int)(a, b) result(res)
+    implicit none
+    type(QUAT_TYPE_FULL), intent(in) :: a
+    integer, intent(in) :: b
+    type(QUAT_TYPE_FULL) :: res
+
+    res%w = a%w / real(b, kind=SCALAR_TYPE_KIND)
+    res%v = a%v / real(b, kind=SCALAR_TYPE_KIND)
 end function
 
 #endif

@@ -22,6 +22,28 @@
         module procedure CAT3(div_,MATRIX_TYPE_FULL,_scalar)
         module procedure CAT(div_scalar_,MATRIX_TYPE_FULL)
     end interface operator(/)
+    interface operator(+)
+        module procedure CAT(add_scalar_,MATRIX_TYPE_FULL)
+    end interface operator(+)
+    interface operator(-)
+        module procedure CAT(sub_scalar_,MATRIX_TYPE_FULL)
+    end interface operator(-)
+    interface operator(+)
+        module procedure CAT3(add_,MATRIX_TYPE_FULL,_int)
+        module procedure CAT(add_int_,MATRIX_TYPE_FULL)
+    end interface operator(+)
+    interface operator(-)
+        module procedure CAT3(sub_,MATRIX_TYPE_FULL,_int)
+        module procedure CAT(sub_int_,MATRIX_TYPE_FULL)
+    end interface operator(-)
+    interface operator(*)
+        module procedure CAT3(mul_,MATRIX_TYPE_FULL,_int)
+        module procedure CAT(mul_int_,MATRIX_TYPE_FULL)
+    end interface operator(*)
+    interface operator(/)
+        module procedure CAT3(div_,MATRIX_TYPE_FULL,_int)
+        module procedure CAT(div_int_,MATRIX_TYPE_FULL)
+    end interface operator(/)
 #else
 
 elemental function CAT(pos_,MATRIX_TYPE_FULL)(x) result(res)
@@ -153,6 +175,96 @@ elemental function CAT(div_scalar_,MATRIX_TYPE_FULL)(s, a) result(res)
     type(MATRIX_TYPE_FULL) :: res
 
     res%data = s / a%data
+end function
+
+elemental function CAT(add_scalar_,MATRIX_TYPE_FULL)(a, b) result(res)
+    implicit none
+    SCALAR_TYPE_FULL, intent(in) :: a
+    type(MATRIX_TYPE_FULL), intent(in) :: b
+    type(MATRIX_TYPE_FULL) :: res
+
+    res%data = a + b%data
+end function
+
+elemental function CAT(sub_scalar_,MATRIX_TYPE_FULL)(a, b) result(res)
+    implicit none
+    SCALAR_TYPE_FULL, intent(in) :: a
+    type(MATRIX_TYPE_FULL), intent(in) :: b
+    type(MATRIX_TYPE_FULL) :: res
+
+    res%data = a - b%data
+end function
+
+elemental function CAT3(add_,MATRIX_TYPE_FULL,_int)(a, b) result(res)
+    implicit none
+    type(MATRIX_TYPE_FULL), intent(in) :: a
+    integer, intent(in) :: b
+    type(MATRIX_TYPE_FULL) :: res
+
+    res%data = a%data + real(b, kind=SCALAR_TYPE_KIND)
+end function
+
+elemental function CAT(add_int_,MATRIX_TYPE_FULL)(a, b) result(res)
+    implicit none
+    integer, intent(in) :: a
+    type(MATRIX_TYPE_FULL), intent(in) :: b
+    type(MATRIX_TYPE_FULL) :: res
+
+    res%data = real(a, kind=SCALAR_TYPE_KIND) + b%data
+end function
+
+elemental function CAT3(sub_,MATRIX_TYPE_FULL,_int)(a, b) result(res)
+    implicit none
+    type(MATRIX_TYPE_FULL), intent(in) :: a
+    integer, intent(in) :: b
+    type(MATRIX_TYPE_FULL) :: res
+
+    res%data = a%data - real(b, kind=SCALAR_TYPE_KIND)
+end function
+
+elemental function CAT(sub_int_,MATRIX_TYPE_FULL)(a, b) result(res)
+    implicit none
+    integer, intent(in) :: a
+    type(MATRIX_TYPE_FULL), intent(in) :: b
+    type(MATRIX_TYPE_FULL) :: res
+
+    res%data = real(a, kind=SCALAR_TYPE_KIND) - b%data
+end function
+
+elemental function CAT3(mul_,MATRIX_TYPE_FULL,_int)(a, b) result(res)
+    implicit none
+    type(MATRIX_TYPE_FULL), intent(in) :: a
+    integer, intent(in) :: b
+    type(MATRIX_TYPE_FULL) :: res
+
+    res%data = a%data * real(b, kind=SCALAR_TYPE_KIND)
+end function
+
+elemental function CAT(mul_int_,MATRIX_TYPE_FULL)(a, b) result(res)
+    implicit none
+    integer, intent(in) :: a
+    type(MATRIX_TYPE_FULL), intent(in) :: b
+    type(MATRIX_TYPE_FULL) :: res
+
+    res%data = real(a, kind=SCALAR_TYPE_KIND) * b%data
+end function
+
+elemental function CAT3(div_,MATRIX_TYPE_FULL,_int)(a, b) result(res)
+    implicit none
+    type(MATRIX_TYPE_FULL), intent(in) :: a
+    integer, intent(in) :: b
+    type(MATRIX_TYPE_FULL) :: res
+
+    res%data = a%data / real(b, kind=SCALAR_TYPE_KIND)
+end function
+
+elemental function CAT(div_int_,MATRIX_TYPE_FULL)(a, b) result(res)
+    implicit none
+    integer, intent(in) :: a
+    type(MATRIX_TYPE_FULL), intent(in) :: b
+    type(MATRIX_TYPE_FULL) :: res
+
+    res%data = real(a, kind=SCALAR_TYPE_KIND) / b%data
 end function
 
 #endif
