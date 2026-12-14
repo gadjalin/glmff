@@ -1,3 +1,12 @@
+#ifndef GLMFF_IMPLEMENTATION
+    interface radians
+        module procedure CAT(radians_,SCALAR_TYPE_KIND)
+    end interface radians
+    interface degrees
+        module procedure CAT(degrees_,SCALAR_TYPE_KIND)
+    end interface degrees
+#else
+
 elemental function CAT(radians_,SCALAR_TYPE_KIND)(deg) result(rad)
     implicit none
     SCALAR_TYPE_FULL, intent(in) :: deg
@@ -20,3 +29,4 @@ elemental function CAT(degrees_,SCALAR_TYPE_KIND)(rad) result(deg)
     deg = rad * ipi_over_180
 end function
 
+#endif

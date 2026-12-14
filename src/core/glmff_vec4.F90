@@ -35,23 +35,32 @@ module glmff_vec4
     ! ----------------
 
     interface bvec4
-        module procedure bvec4_scalar
+        module procedure bvec4_comp
         module procedure bvec4_array
     end interface bvec4
 
     interface ivec4
-        module procedure ivec4_scalar
+        module procedure ivec4_comp
         module procedure ivec4_array
+        module procedure ivec4_int
+        module procedure ivec4_real32
+        module procedure ivec4_real64
     end interface ivec4
 
     interface vec4
-        module procedure vec4_scalar
+        module procedure vec4_comp
         module procedure vec4_array
+        module procedure vec4_int
+        module procedure vec4_real32
+        module procedure vec4_real64
     end interface vec4
 
     interface dvec4
-        module procedure dvec4_scalar
+        module procedure dvec4_comp
         module procedure dvec4_array
+        module procedure dvec4_int
+        module procedure dvec4_real32
+        module procedure dvec4_real64
     end interface dvec4
 
     contains

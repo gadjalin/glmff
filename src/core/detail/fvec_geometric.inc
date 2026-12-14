@@ -1,3 +1,40 @@
+#ifndef GLMFF_IMPLEMENTATION
+    interface length
+        module procedure CAT(length_,VECTOR_TYPE_FULL)
+    end interface length
+    interface distance
+        module procedure CAT(distance_,VECTOR_TYPE_FULL)
+    end interface distance
+    interface dot
+        module procedure CAT(dot_,VECTOR_TYPE_FULL)
+    end interface dot
+    interface operator(.dot.)
+        module procedure CAT(dot_,VECTOR_TYPE_FULL)
+    end interface operator(.dot.)
+#if VECTOR_TYPE_SIZE == 3
+    interface cross
+        module procedure CAT(cross_,VECTOR_TYPE_FULL)
+    end interface cross
+#endif
+#if VECTOR_TYPE_SIZE == 3
+    interface operator(.cross.)
+        module procedure CAT(cross_,VECTOR_TYPE_FULL)
+    end interface operator(.cross.)
+#endif
+    interface normalize
+        module procedure CAT(normalize_,VECTOR_TYPE_FULL)
+    end interface normalize
+    interface faceforward
+        module procedure CAT(faceforward_,VECTOR_TYPE_FULL)
+    end interface faceforward
+    interface reflect
+        module procedure CAT(reflect_,VECTOR_TYPE_FULL)
+    end interface reflect
+    interface refract
+        module procedure CAT(refract_,VECTOR_TYPE_FULL)
+    end interface refract
+#else
+
 elemental function CAT(length_,VECTOR_TYPE_FULL)(x) result(length)
     implicit none
     type(VECTOR_TYPE_FULL), intent(in) :: x
@@ -78,3 +115,4 @@ elemental function CAT(refract_,VECTOR_TYPE_FULL)(I, N, eta) result(res)
     res%data = merge(eta*I%data - (eta*dot_value + sqrt(k))*N%data, zero, k >= zero)
 end function
 
+#endif

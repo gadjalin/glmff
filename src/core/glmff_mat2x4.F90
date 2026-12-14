@@ -31,12 +31,16 @@ module glmff_mat2x4
 
     interface mat2x4
         module procedure mat2x4_diag
+        module procedure mat2x4_diag_int
+        module procedure mat2x4_diag_real64
         module procedure mat2x4_scalar
         module procedure mat2x4_col
     end interface mat2x4
 
     interface dmat2x4
         module procedure dmat2x4_diag
+        module procedure dmat2x4_diag_int
+        module procedure dmat2x4_diag_real32
         module procedure dmat2x4_scalar
         module procedure dmat2x4_col
     end interface dmat2x4

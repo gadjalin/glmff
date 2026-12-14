@@ -1,3 +1,122 @@
+#ifndef GLMFF_IMPLEMENTATION
+    interface ortho
+        module procedure CAT(ortho_,MATRIX_TYPE_NAME)
+        module procedure CAT(ortho_full_,MATRIX_TYPE_NAME)
+    end interface ortho
+    interface orthoZO
+        module procedure CAT(orthoZO_,MATRIX_TYPE_NAME)
+    end interface orthoZO
+    interface orthoNO
+        module procedure CAT(orthoNO_,MATRIX_TYPE_NAME)
+    end interface orthoNO
+    interface orthoLH
+        module procedure CAT(orthoLH_,MATRIX_TYPE_NAME)
+    end interface orthoLH
+    interface orthoRH
+        module procedure CAT(orthoRH_,MATRIX_TYPE_NAME)
+    end interface orthoRH
+    interface orthoLH_ZO
+        module procedure CAT(orthoLH_ZO_,MATRIX_TYPE_NAME)
+    end interface orthoLH_ZO
+    interface orthoLH_NO
+        module procedure CAT(orthoLH_NO_,MATRIX_TYPE_NAME)
+    end interface orthoLH_NO
+    interface orthoRH_ZO
+        module procedure CAT(orthoRH_ZO_,MATRIX_TYPE_NAME)
+    end interface orthoRH_ZO
+    interface orthoRH_NO
+        module procedure CAT(orthoRH_NO_,MATRIX_TYPE_NAME)
+    end interface orthoRH_NO
+    interface frustumZO
+        module procedure CAT(frustumZO_,MATRIX_TYPE_NAME)
+    end interface frustumZO
+    interface frustumNO
+        module procedure CAT(frustumNO_,MATRIX_TYPE_NAME)
+    end interface frustumNO
+    interface frustumLH
+        module procedure CAT(frustumLH_,MATRIX_TYPE_NAME)
+    end interface frustumLH
+    interface frustumRH
+        module procedure CAT(frustumRH_,MATRIX_TYPE_NAME)
+    end interface frustumRH
+    interface frustumLH_ZO
+        module procedure CAT(frustumLH_ZO_,MATRIX_TYPE_NAME)
+    end interface frustumLH_ZO
+    interface frustumLH_NO
+        module procedure CAT(frustumLH_NO_,MATRIX_TYPE_NAME)
+    end interface frustumLH_NO
+    interface frustumRH_ZO
+        module procedure CAT(frustumRH_ZO_,MATRIX_TYPE_NAME)
+    end interface frustumRH_ZO
+    interface frustumRH_NO
+        module procedure CAT(frustumRH_NO_,MATRIX_TYPE_NAME)
+    end interface frustumRH_NO
+    interface frustum
+        module procedure CAT(frustum_,MATRIX_TYPE_NAME)
+    end interface frustum
+    interface perspective
+        module procedure CAT(perspective_,MATRIX_TYPE_NAME)
+        module procedure CAT(perspectiveFov_,MATRIX_TYPE_NAME)
+    end interface perspective
+    interface perspectiveZO
+        module procedure CAT(perspectiveZO_,MATRIX_TYPE_NAME)
+        module procedure CAT(perspectiveFovZO_,MATRIX_TYPE_NAME)
+    end interface perspectiveZO
+    interface perspectiveNO
+        module procedure CAT(perspectiveNO_,MATRIX_TYPE_NAME)
+        module procedure CAT(perspectiveFovNO_,MATRIX_TYPE_NAME)
+    end interface perspectiveNO
+    interface perspectiveLH
+        module procedure CAT(perspectiveLH_,MATRIX_TYPE_NAME)
+        module procedure CAT(perspectiveFovLH_,MATRIX_TYPE_NAME)
+    end interface perspectiveLH
+    interface perspectiveRH
+        module procedure CAT(perspectiveRH_,MATRIX_TYPE_NAME)
+        module procedure CAT(perspectiveFovRH_,MATRIX_TYPE_NAME)
+    end interface perspectiveRH
+    interface perspectiveLH_ZO
+        module procedure CAT(perspectiveLH_ZO_,MATRIX_TYPE_NAME)
+        module procedure CAT(perspectiveFovLH_ZO_,MATRIX_TYPE_NAME)
+    end interface perspectiveLH_ZO
+    interface perspectiveLH_NO
+        module procedure CAT(perspectiveLH_NO_,MATRIX_TYPE_NAME)
+        module procedure CAT(perspectiveFovLH_NO_,MATRIX_TYPE_NAME)
+    end interface perspectiveLH_NO
+    interface perspectiveRH_ZO
+        module procedure CAT(perspectiveRH_ZO_,MATRIX_TYPE_NAME)
+        module procedure CAT(perspectiveFovRH_ZO_,MATRIX_TYPE_NAME)
+    end interface perspectiveRH_ZO
+    interface perspectiveRH_NO
+        module procedure CAT(perspectiveRH_NO_,MATRIX_TYPE_NAME)
+        module procedure CAT(perspectiveFovRH_NO_,MATRIX_TYPE_NAME)
+    end interface perspectiveRH_NO
+    interface infinitePerspective
+        module procedure CAT(infinitePerspective_,MATRIX_TYPE_NAME)
+    end interface infinitePerspective
+    interface infinitePerspectiveLH
+        module procedure CAT(infinitePerspectiveLH_,MATRIX_TYPE_NAME)
+    end interface infinitePerspectiveLH
+    interface infinitePerspectiveRH
+        module procedure CAT(infinitePerspectiveRH_,MATRIX_TYPE_NAME)
+    end interface infinitePerspectiveRH
+    interface infinitePerspectiveLH_ZO
+        module procedure CAT(infinitePerspectiveLH_ZO_,MATRIX_TYPE_NAME)
+    end interface infinitePerspectiveLH_ZO
+    interface infinitePerspectiveLH_NO
+        module procedure CAT(infinitePerspectiveLH_NO_,MATRIX_TYPE_NAME)
+    end interface infinitePerspectiveLH_NO
+    interface infinitePerspectiveRH_ZO
+        module procedure CAT(infinitePerspectiveRH_ZO_,MATRIX_TYPE_NAME)
+    end interface infinitePerspectiveRH_ZO
+    interface infinitePerspectiveRH_NO
+        module procedure CAT(infinitePerspectiveRH_NO_,MATRIX_TYPE_NAME)
+    end interface infinitePerspectiveRH_NO
+    interface tweakedInfinitePerspective
+        module procedure CAT(tweakedInfinitePerspective_,MATRIX_TYPE_NAME)
+        module procedure CAT(tweakedInfinitePerspective_eps_,MATRIX_TYPE_NAME)
+    end interface tweakedInfinitePerspective
+#else
+
 elemental function CAT(ortho_,MATRIX_TYPE_NAME)(left, right, bottom, top) result(res)
     implicit none
     real(kind=SCALAR_TYPE_KIND), intent(in) :: left, right, bottom, top
@@ -80,7 +199,7 @@ elemental function CAT(orthoZO_,MATRIX_TYPE_NAME)(left, right, bottom, top, near
     real(kind=SCALAR_TYPE_KIND), intent(in) :: left, right, bottom, top, near, far
     type(CAT(MATRIX_TYPE_NAME,4x4)) :: res
 
-#if GLM_CONFIG_CLIP_CONTROL & GLM_CLIP_CONTROL_LH_BIT
+#if GLMFF_CONFIG_CLIP_CONTROL & GLMFF_CLIP_CONTROL_LH_BIT
     res = CAT(orthoLH_ZO_,MATRIX_TYPE_NAME)(left, right, bottom, top, near, far)
 #else
     res = CAT(orthoRH_ZO_,MATRIX_TYPE_NAME)(left, right, bottom, top, near, far)
@@ -92,7 +211,7 @@ elemental function CAT(orthoNO_,MATRIX_TYPE_NAME)(left, right, bottom, top, near
     real(kind=SCALAR_TYPE_KIND), intent(in) :: left, right, bottom, top, near, far
     type(CAT(MATRIX_TYPE_NAME,4x4)) :: res
 
-#if GLM_CONFIG_CLIP_CONTROL & GLM_CLIP_CONTROL_LH_BIT
+#if GLMFF_CONFIG_CLIP_CONTROL & GLMFF_CLIP_CONTROL_LH_BIT
     res = CAT(orthoLH_NO_,MATRIX_TYPE_NAME)(left, right, bottom, top, near, far)
 #else
     res = CAT(orthoRH_NO_,MATRIX_TYPE_NAME)(left, right, bottom, top, near, far)
@@ -104,7 +223,7 @@ elemental function CAT(orthoLH_,MATRIX_TYPE_NAME)(left, right, bottom, top, near
     real(kind=SCALAR_TYPE_KIND), intent(in) :: left, right, bottom, top, near, far
     type(CAT(MATRIX_TYPE_NAME,4x4)) :: res
 
-#if GLM_CONFIG_CLIP_CONTROL & GLM_CLIP_CONTROL_ZO_BIT
+#if GLMFF_CONFIG_CLIP_CONTROL & GLMFF_CLIP_CONTROL_ZO_BIT
     res = CAT(orthoLH_ZO_,MATRIX_TYPE_NAME)(left, right, bottom, top, near, far)
 #else
     res = CAT(orthoLH_NO_,MATRIX_TYPE_NAME)(left, right, bottom, top, near, far)
@@ -116,7 +235,7 @@ elemental function CAT(orthoRH_,MATRIX_TYPE_NAME)(left, right, bottom, top, near
     real(kind=SCALAR_TYPE_KIND), intent(in) :: left, right, bottom, top, near, far
     type(CAT(MATRIX_TYPE_NAME,4x4)) :: res
 
-#if GLM_CONFIG_CLIP_CONTROL & GLM_CLIP_CONTROL_ZO_BIT
+#if GLMFF_CONFIG_CLIP_CONTROL & GLMFF_CLIP_CONTROL_ZO_BIT
     res = CAT(orthoRH_ZO_,MATRIX_TYPE_NAME)(left, right, bottom, top, near, far)
 #else
     res = CAT(orthoRH_NO_,MATRIX_TYPE_NAME)(left, right, bottom, top, near, far)
@@ -220,7 +339,7 @@ elemental function CAT(frustumZO_,MATRIX_TYPE_NAME)(left, right, bottom, top, ne
     real(kind=SCALAR_TYPE_KIND), intent(in) :: left, right, bottom, top, near, far
     type(CAT(MATRIX_TYPE_NAME,4x4)) :: res
 
-#if GLM_CONFIG_CLIP_CONTROL & GLM_CLIP_CONTROL_LH_BIT
+#if GLMFF_CONFIG_CLIP_CONTROL & GLMFF_CLIP_CONTROL_LH_BIT
     res = CAT(frustumLH_ZO_,MATRIX_TYPE_NAME)(left, right, bottom, top, near, far)
 #else
     res = CAT(frustumRH_ZO_,MATRIX_TYPE_NAME)(left, right, bottom, top, near, far)
@@ -232,7 +351,7 @@ elemental function CAT(frustumNO_,MATRIX_TYPE_NAME)(left, right, bottom, top, ne
     real(kind=SCALAR_TYPE_KIND), intent(in) :: left, right, bottom, top, near, far
     type(CAT(MATRIX_TYPE_NAME,4x4)) :: res
 
-#if GLM_CONFIG_CLIP_CONTROL & GLM_CLIP_CONTROL_LH_BIT
+#if GLMFF_CONFIG_CLIP_CONTROL & GLMFF_CLIP_CONTROL_LH_BIT
     res = CAT(frustumLH_NO_,MATRIX_TYPE_NAME)(left, right, bottom, top, near, far)
 #else
     res = CAT(frustumRH_NO_,MATRIX_TYPE_NAME)(left, right, bottom, top, near, far)
@@ -244,7 +363,7 @@ elemental function CAT(frustumLH_,MATRIX_TYPE_NAME)(left, right, bottom, top, ne
     real(kind=SCALAR_TYPE_KIND), intent(in) :: left, right, bottom, top, near, far
     type(CAT(MATRIX_TYPE_NAME,4x4)) :: res
 
-#if GLM_CONFIG_CLIP_CONTROL & GLM_CLIP_CONTROL_ZO_BIT
+#if GLMFF_CONFIG_CLIP_CONTROL & GLMFF_CLIP_CONTROL_ZO_BIT
     res = CAT(frustumLH_ZO_,MATRIX_TYPE_NAME)(left, right, bottom, top, near, far)
 #else
     res = CAT(frustumLH_NO_,MATRIX_TYPE_NAME)(left, right, bottom, top, near, far)
@@ -256,7 +375,7 @@ elemental function CAT(frustumRH_,MATRIX_TYPE_NAME)(left, right, bottom, top, ne
     real(kind=SCALAR_TYPE_KIND), intent(in) :: left, right, bottom, top, near, far
     type(CAT(MATRIX_TYPE_NAME,4x4)) :: res
 
-#if GLM_CONFIG_CLIP_CONTROL & GLM_CLIP_CONTROL_ZO_BIT
+#if GLMFF_CONFIG_CLIP_CONTROL & GLMFF_CLIP_CONTROL_ZO_BIT
     res = CAT(frustumRH_ZO_,MATRIX_TYPE_NAME)(left, right, bottom, top, near, far)
 #else
     res = CAT(frustumRH_NO_,MATRIX_TYPE_NAME)(left, right, bottom, top, near, far)
@@ -366,7 +485,7 @@ elemental function CAT(perspectiveZO_,MATRIX_TYPE_NAME)(fovy, aspect, near, far)
     real(kind=SCALAR_TYPE_KIND), intent(in) :: fovy, aspect, near, far
     type(CAT(MATRIX_TYPE_NAME,4x4)) :: res
 
-#if GLM_CONFIG_CLIP_CONTROL & GLM_CLIP_CONTROL_LH_BIT
+#if GLMFF_CONFIG_CLIP_CONTROL & GLMFF_CLIP_CONTROL_LH_BIT
     res = CAT(perspectiveLH_ZO_,MATRIX_TYPE_NAME)(fovy, aspect, near, far)
 #else
     res = CAT(perspectiveRH_ZO_,MATRIX_TYPE_NAME)(fovy, aspect, near, far)
@@ -378,7 +497,7 @@ elemental function CAT(perspectiveNO_,MATRIX_TYPE_NAME)(fovy, aspect, near, far)
     real(kind=SCALAR_TYPE_KIND), intent(in) :: fovy, aspect, near, far
     type(CAT(MATRIX_TYPE_NAME,4x4)) :: res
 
-#if GLM_CONFIG_CLIP_CONTROL & GLM_CLIP_CONTROL_LH_BIT
+#if GLMFF_CONFIG_CLIP_CONTROL & GLMFF_CLIP_CONTROL_LH_BIT
     res = CAT(perspectiveLH_NO_,MATRIX_TYPE_NAME)(fovy, aspect, near, far)
 #else
     res = CAT(perspectiveRH_NO_,MATRIX_TYPE_NAME)(fovy, aspect, near, far)
@@ -390,7 +509,7 @@ elemental function CAT(perspectiveLH_,MATRIX_TYPE_NAME)(fovy, aspect, near, far)
     real(kind=SCALAR_TYPE_KIND), intent(in) :: fovy, aspect, near, far
     type(CAT(MATRIX_TYPE_NAME,4x4)) :: res
 
-#if GLM_CONFIG_CLIP_CONTROL & GLM_CLIP_CONTROL_ZO_BIT
+#if GLMFF_CONFIG_CLIP_CONTROL & GLMFF_CLIP_CONTROL_ZO_BIT
     res = CAT(perspectiveLH_ZO_,MATRIX_TYPE_NAME)(fovy, aspect, near, far)
 #else
     res = CAT(perspectiveLH_NO_,MATRIX_TYPE_NAME)(fovy, aspect, near, far)
@@ -402,7 +521,7 @@ elemental function CAT(perspectiveRH_,MATRIX_TYPE_NAME)(fovy, aspect, near, far)
     real(kind=SCALAR_TYPE_KIND), intent(in) :: fovy, aspect, near, far
     type(CAT(MATRIX_TYPE_NAME,4x4)) :: res
 
-#if GLM_CONFIG_CLIP_CONTROL & GLM_CLIP_CONTROL_ZO_BIT
+#if GLMFF_CONFIG_CLIP_CONTROL & GLMFF_CLIP_CONTROL_ZO_BIT
     res = CAT(perspectiveRH_ZO_,MATRIX_TYPE_NAME)(fovy, aspect, near, far)
 #else
     res = CAT(perspectiveRH_NO_,MATRIX_TYPE_NAME)(fovy, aspect, near, far)
@@ -516,7 +635,7 @@ elemental function CAT(perspectiveFovZO_,MATRIX_TYPE_NAME)(fov, width, height, n
     real(kind=SCALAR_TYPE_KIND), intent(in) :: fov, width, height, near, far
     type(CAT(MATRIX_TYPE_NAME,4x4)) :: res
 
-#if GLM_CONFIG_CLIP_CONTROL & GLM_CLIP_CONTROL_LH_BIT
+#if GLMFF_CONFIG_CLIP_CONTROL & GLMFF_CLIP_CONTROL_LH_BIT
     res = CAT(perspectiveFovLH_ZO_,MATRIX_TYPE_NAME)(fov, width, height, near, far)
 #else
     res = CAT(perspectiveFovRH_ZO_,MATRIX_TYPE_NAME)(fov, width, height, near, far)
@@ -528,7 +647,7 @@ elemental function CAT(perspectiveFovNO_,MATRIX_TYPE_NAME)(fov, width, height, n
     real(kind=SCALAR_TYPE_KIND), intent(in) :: fov, width, height, near, far
     type(CAT(MATRIX_TYPE_NAME,4x4)) :: res
 
-#if GLM_CONFIG_CLIP_CONTROL & GLM_CLIP_CONTROL_LH_BIT
+#if GLMFF_CONFIG_CLIP_CONTROL & GLMFF_CLIP_CONTROL_LH_BIT
     res = CAT(perspectiveFovLH_NO_,MATRIX_TYPE_NAME)(fov, width, height, near, far)
 #else
     res = CAT(perspectiveFovRH_NO_,MATRIX_TYPE_NAME)(fov, width, height, near, far)
@@ -540,7 +659,7 @@ elemental function CAT(perspectiveFovLH_,MATRIX_TYPE_NAME)(fov, width, height, n
     real(kind=SCALAR_TYPE_KIND), intent(in) :: fov, width, height, near, far
     type(CAT(MATRIX_TYPE_NAME,4x4)) :: res
 
-#if GLM_CONFIG_CLIP_CONTROL & GLM_CLIP_CONTROL_ZO_BIT
+#if GLMFF_CONFIG_CLIP_CONTROL & GLMFF_CLIP_CONTROL_ZO_BIT
     res = CAT(perspectiveFovLH_ZO_,MATRIX_TYPE_NAME)(fov, width, height, near, far)
 #else
     res = CAT(perspectiveFovLH_NO_,MATRIX_TYPE_NAME)(fov, width, height, near, far)
@@ -552,7 +671,7 @@ elemental function CAT(perspectiveFovRH_,MATRIX_TYPE_NAME)(fov, width, height, n
     real(kind=SCALAR_TYPE_KIND), intent(in) :: fov, width, height, near, far
     type(CAT(MATRIX_TYPE_NAME,4x4)) :: res
 
-#if GLM_CONFIG_CLIP_CONTROL & GLM_CLIP_CONTROL_ZO_BIT
+#if GLMFF_CONFIG_CLIP_CONTROL & GLMFF_CLIP_CONTROL_ZO_BIT
     res = CAT(perspectiveFovRH_ZO_,MATRIX_TYPE_NAME)(fov, width, height, near, far)
 #else
     res = CAT(perspectiveFovRH_NO_,MATRIX_TYPE_NAME)(fov, width, height, near, far)
@@ -680,7 +799,7 @@ elemental function CAT(infinitePerspectiveLH_,MATRIX_TYPE_NAME)(fovy, aspect, ne
     real(kind=SCALAR_TYPE_KIND), intent(in) :: fovy, aspect, near
     type(CAT(MATRIX_TYPE_NAME,4x4)) :: res
 
-#if GLM_CONFIG_CLIP_CONTROL & GLM_CLIP_CONTROL_ZO_BIT
+#if GLMFF_CONFIG_CLIP_CONTROL & GLMFF_CLIP_CONTROL_ZO_BIT
     res = CAT(infinitePerspectiveLH_ZO_,MATRIX_TYPE_NAME)(fovy, aspect, near)
 #else
     res = CAT(infinitePerspectiveLH_NO_,MATRIX_TYPE_NAME)(fovy, aspect, near)
@@ -692,7 +811,7 @@ elemental function CAT(infinitePerspectiveRH_,MATRIX_TYPE_NAME)(fovy, aspect, ne
     real(kind=SCALAR_TYPE_KIND), intent(in) :: fovy, aspect, near
     type(CAT(MATRIX_TYPE_NAME,4x4)) :: res
 
-#if GLM_CONFIG_CLIP_CONTROL & GLM_CLIP_CONTROL_ZO_BIT
+#if GLMFF_CONFIG_CLIP_CONTROL & GLMFF_CLIP_CONTROL_ZO_BIT
     res = CAT(infinitePerspectiveRH_ZO_,MATRIX_TYPE_NAME)(fovy, aspect, near)
 #else
     res = CAT(infinitePerspectiveRH_NO_,MATRIX_TYPE_NAME)(fovy, aspect, near)
@@ -737,7 +856,7 @@ elemental function CAT(tweakedInfinitePerspective_eps_,MATRIX_TYPE_NAME)(fovy, a
     res%data(2,2) = (two * near) / (top - bottom)
     res%data(3,3) = eps - one
     res%data(4,3) = - one
-    res%data(3,4) = - (eps - two) * near
+    res%data(3,4) = (eps - two) * near
 end function
 
 elemental function CAT(tweakedInfinitePerspective_,MATRIX_TYPE_NAME)(fovy, aspect, near) result(res)
@@ -748,3 +867,4 @@ elemental function CAT(tweakedInfinitePerspective_,MATRIX_TYPE_NAME)(fovy, aspec
     res = CAT(tweakedInfinitePerspective_eps_,MATRIX_TYPE_NAME)(fovy, aspect, near, epsilon(near))
 end function
 
+#endif

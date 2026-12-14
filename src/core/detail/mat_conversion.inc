@@ -1,3 +1,51 @@
+#ifndef GLMFF_IMPLEMENTATION
+#if (MATRIX_TYPE_NCOL != 2) || (MATRIX_TYPE_NROW != 2)
+    interface to_mat2
+        module procedure CAT(MATRIX_TYPE_FULL,_to_mat2x2)
+    end interface to_mat2
+#endif
+#if (MATRIX_TYPE_NCOL != 2) || (MATRIX_TYPE_NROW != 3)
+    interface to_mat2x3
+        module procedure CAT(MATRIX_TYPE_FULL,_to_mat2x3)
+    end interface to_mat2x3
+#endif
+#if (MATRIX_TYPE_NCOL != 2) || (MATRIX_TYPE_NROW != 4)
+    interface to_mat2x4
+        module procedure CAT(MATRIX_TYPE_FULL,_to_mat2x4)
+    end interface to_mat2x4
+#endif
+#if (MATRIX_TYPE_NCOL != 3) || (MATRIX_TYPE_NROW != 2)
+    interface to_mat3x2
+        module procedure CAT(MATRIX_TYPE_FULL,_to_mat3x2)
+    end interface to_mat3x2
+#endif
+#if (MATRIX_TYPE_NCOL != 3) || (MATRIX_TYPE_NROW != 3)
+    interface to_mat3
+        module procedure CAT(MATRIX_TYPE_FULL,_to_mat3x3)
+    end interface to_mat3
+#endif
+#if (MATRIX_TYPE_NCOL != 3) || (MATRIX_TYPE_NROW != 4)
+    interface to_mat3x4
+        module procedure CAT(MATRIX_TYPE_FULL,_to_mat3x4)
+    end interface to_mat3x4
+#endif
+#if (MATRIX_TYPE_NCOL != 4) || (MATRIX_TYPE_NROW != 2)
+    interface to_mat4x2
+        module procedure CAT(MATRIX_TYPE_FULL,_to_mat4x2)
+    end interface to_mat4x2
+#endif
+#if (MATRIX_TYPE_NCOL != 4) || (MATRIX_TYPE_NROW != 3)
+    interface to_mat4x3
+        module procedure CAT(MATRIX_TYPE_FULL,_to_mat4x3)
+    end interface to_mat4x3
+#endif
+#if (MATRIX_TYPE_NCOL != 4) || (MATRIX_TYPE_NROW != 4)
+    interface to_mat4
+        module procedure CAT(MATRIX_TYPE_FULL,_to_mat4x4)
+    end interface to_mat4
+#endif
+#else
+
 #if (MATRIX_TYPE_NCOL != 2) || (MATRIX_TYPE_NROW != 2)
 pure function CAT(MATRIX_TYPE_FULL,_to_mat2x2)(mat) result(res)
     implicit none
@@ -160,3 +208,4 @@ pure function CAT(MATRIX_TYPE_FULL,_to_mat4x4)(mat) result(res)
 end function
 #endif
 
+#endif

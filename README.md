@@ -23,7 +23,7 @@ program glmff_example
     mat = mat4(1.0) ! Identity matrix
     pos = vec3(0.5, 1.0, 0.0)
     mat = translate(mat, pos) ! Build a translation matrix
-    proj = perspective(radians(60), 0.25, 0.1, 100.0) ! Build a projection matrix
+    proj = perspective(radians(60.0), 0.25, 0.1, 100.0) ! Build a projection matrix
     ! ...
 end program
 ```
@@ -91,7 +91,7 @@ TARGET_LINK_LIBRARIES(... glmff ...)
 Except for macOS, you can compile a Fortran executable
 statically to facilitate distribution:
 ```shell
-cmake -DBUILD_SHARE_LIBS=OFF -B bin
+cmake -DBUILD_SHARED_LIBS=OFF -B bin
 cmake --build bin
 ```
 

@@ -1,3 +1,27 @@
+#ifndef GLMFF_IMPLEMENTATION
+    interface projectZO
+        module procedure CAT(projectZO_,MATRIX_TYPE_NAME)
+    end interface projectZO
+    interface projectNO
+        module procedure CAT(projectNO_,MATRIX_TYPE_NAME)
+    end interface projectNO
+    interface project
+        module procedure CAT(project_,MATRIX_TYPE_NAME)
+    end interface project
+    interface unprojectZO
+        module procedure CAT(unprojectZO_,MATRIX_TYPE_NAME)
+    end interface unprojectZO
+    interface unprojectNO
+        module procedure CAT(unprojectNO_,MATRIX_TYPE_NAME)
+    end interface unprojectNO
+    interface unproject
+        module procedure CAT(unproject_,MATRIX_TYPE_NAME)
+    end interface unproject
+    interface pickMatrix
+        module procedure CAT(pickMatrix_,MATRIX_TYPE_NAME)
+    end interface pickMatrix
+#else
+
 elemental function CAT(projectZO_,MATRIX_TYPE_NAME)(obj, modelview, proj, viewport) result(res)
     implicit none
     type(CAT(VECTOR_TYPE_NAME,3)), intent(in) :: obj
@@ -159,3 +183,4 @@ elemental function CAT(pickMatrix_,MATRIX_TYPE_NAME)(centre, delta, viewport) re
     res = scale(res, tmp2)
 end function
 
+#endif

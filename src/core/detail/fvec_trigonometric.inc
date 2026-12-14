@@ -1,3 +1,49 @@
+#ifndef GLMFF_IMPLEMENTATION
+    interface radians
+        module procedure CAT(radians_,VECTOR_TYPE_FULL)
+    end interface radians
+    interface degrees
+        module procedure CAT(degrees_,VECTOR_TYPE_FULL)
+    end interface degrees
+    interface sin
+        module procedure CAT(sin_,VECTOR_TYPE_FULL)
+    end interface sin
+    interface cos
+        module procedure CAT(cos_,VECTOR_TYPE_FULL)
+    end interface cos
+    interface tan
+        module procedure CAT(tan_,VECTOR_TYPE_FULL)
+    end interface tan
+    interface asin
+        module procedure CAT(asin_,VECTOR_TYPE_FULL)
+    end interface asin
+    interface acos
+        module procedure CAT(acos_,VECTOR_TYPE_FULL)
+    end interface acos
+    interface sinh
+        module procedure CAT(sinh_,VECTOR_TYPE_FULL)
+    end interface sinh
+    interface cosh
+        module procedure CAT(cosh_,VECTOR_TYPE_FULL)
+    end interface cosh
+    interface tanh
+        module procedure CAT(tanh_,VECTOR_TYPE_FULL)
+    end interface tanh
+    interface asinh
+        module procedure CAT(asinh_,VECTOR_TYPE_FULL)
+    end interface asinh
+    interface acosh
+        module procedure CAT(acosh_,VECTOR_TYPE_FULL)
+    end interface acosh
+    interface atanh
+        module procedure CAT(atanh_,VECTOR_TYPE_FULL)
+    end interface atanh
+    interface atan
+        module procedure CAT(atan_,VECTOR_TYPE_FULL)
+        module procedure CAT(atan2_,VECTOR_TYPE_FULL)
+    end interface atan
+#else
+
 elemental function CAT(radians_,VECTOR_TYPE_FULL)(deg) result(rad)
     implicit none
     type(VECTOR_TYPE_FULL), intent(in) :: deg
@@ -122,3 +168,4 @@ elemental function CAT(atanh_,VECTOR_TYPE_FULL)(x) result(res)
     res%data = atanh(x%data)
 end function
 
+#endif

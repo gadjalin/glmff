@@ -1,3 +1,27 @@
+#ifndef GLMFF_IMPLEMENTATION
+    interface translate
+        module procedure CAT(translate_,MATRIX_TYPE_NAME)
+    end interface translate
+    interface rotate
+        module procedure CAT(rotate_,MATRIX_TYPE_NAME)
+    end interface rotate
+    interface scale
+        module procedure CAT(scale_,MATRIX_TYPE_NAME)
+    end interface scale
+    interface shear
+        module procedure CAT(shear_,MATRIX_TYPE_NAME)
+    end interface shear
+    interface lookAtRH
+        module procedure CAT(lookAtRH_,MATRIX_TYPE_NAME)
+    end interface lookAtRH
+    interface lookAtLH
+        module procedure CAT(lookAtLH_,MATRIX_TYPE_NAME)
+    end interface lookAtLH
+    interface lookAt
+        module procedure CAT(lookAt_,MATRIX_TYPE_NAME)
+    end interface lookAt
+#else
+
 elemental function CAT(translate_,MATRIX_TYPE_NAME)(m, v) result(res)
     implicit none
     type(CAT(MATRIX_TYPE_NAME,4x4)), intent(in) :: m
@@ -67,10 +91,10 @@ elemental function CAT(shear_,MATRIX_TYPE_NAME)(m, v, lx, ly, lz) result(res)
 
     p = [sum(lx%data), sum(ly%data), sum(lz%data)]
     sh = reshape( &
-        [one,        lx%data(1), lx%data(2), -p(1) * v%data(1), &
-         ly%data(1), one,        ly%data(2), -p(2) * v%data(2), &
-         lz%data(1), lz%data(2), one,        -p(3) * v%data(3), &
-         zero,       zero,       zero,       one], [4,4])
+        [one,               ly%data(1),        lz%data(1),        zero, &
+         lx%data(1),        one,               lz%data(2),        zero, &
+         lx%data(2),        ly%data(2),        one,               zero, &
+         -p(1) * v%data(1), -p(2) * v%data(2), -p(3) * v%data(3), one], [4,4])
 
     res%data = matmul(m%data, sh)
 end function
@@ -141,3 +165,4 @@ elemental function CAT(lookAt_,MATRIX_TYPE_NAME)(eye, centre, up) result(res)
 #endif
 end function
 
+#endif

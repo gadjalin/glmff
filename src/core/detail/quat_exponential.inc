@@ -1,3 +1,18 @@
+#ifndef GLMFF_IMPLEMENTATION
+    interface exp
+        module procedure CAT(exp_,QUAT_TYPE_FULL)
+    end interface exp
+    interface log
+        module procedure CAT(log_,QUAT_TYPE_FULL)
+    end interface log
+    interface operator(**)
+        module procedure CAT(pow_,QUAT_TYPE_FULL)
+    end interface operator(**)
+    interface sqrt
+        module procedure CAT(sqrt_,QUAT_TYPE_FULL)
+    end interface sqrt
+#else
+
 pure function CAT(exp_,QUAT_TYPE_FULL)(q) result(res)
     implicit none
     type(QUAT_TYPE_FULL), intent(in) :: q
@@ -91,3 +106,4 @@ pure function CAT(sqrt_,QUAT_TYPE_FULL)(x) result(res)
     res = CAT(pow_,QUAT_TYPE_FULL)(x, half)
 end function
 
+#endif

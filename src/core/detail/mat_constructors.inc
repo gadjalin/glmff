@@ -20,6 +20,22 @@ pure function CAT(MATRIX_TYPE_FULL,_diag)(s) result(mat)
 #endif
 end function
 
+pure function CAT(MATRIX_TYPE_FULL,_diag_int)(s) result(mat)
+    implicit none
+    integer, intent(in) :: s
+    type(MATRIX_TYPE_FULL) :: mat
+
+    mat = CAT(MATRIX_TYPE_FULL,_diag)(real(s, kind=SCALAR_TYPE_KIND))
+end function
+
+pure function CAT3(MATRIX_TYPE_FULL,_diag_,OTHER_REAL_KIND)(s) result(mat)
+    implicit none
+    real(kind=OTHER_REAL_KIND), intent(in) :: s
+    type(MATRIX_TYPE_FULL) :: mat
+
+    mat = CAT(MATRIX_TYPE_FULL,_diag)(real(s, kind=SCALAR_TYPE_KIND))
+end function
+
 pure function CAT(MATRIX_TYPE_FULL,_scalar)( &
 #if MATRIX_TYPE_NCOL == 2
 #if MATRIX_TYPE_NROW == 2

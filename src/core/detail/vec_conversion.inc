@@ -1,3 +1,21 @@
+#ifndef GLMFF_IMPLEMENTATION
+#if VECTOR_TYPE_SIZE != 2
+    interface to_vec2
+        module procedure CAT(VECTOR_TYPE_FULL,_to_vec2)
+    end interface to_vec2
+#endif
+#if VECTOR_TYPE_SIZE != 3
+    interface to_vec3
+        module procedure CAT(VECTOR_TYPE_FULL,_to_vec3)
+    end interface to_vec3
+#endif
+#if VECTOR_TYPE_SIZE != 4
+    interface to_vec4
+        module procedure CAT(VECTOR_TYPE_FULL,_to_vec4)
+    end interface to_vec4
+#endif
+#else
+
 #if VECTOR_TYPE_SIZE != 2
 pure function CAT(VECTOR_TYPE_FULL,_to_vec2)(vec) result(res)
     implicit none
@@ -40,3 +58,4 @@ pure function CAT(VECTOR_TYPE_FULL,_to_vec4)(vec) result(res)
 end function
 #endif
 
+#endif

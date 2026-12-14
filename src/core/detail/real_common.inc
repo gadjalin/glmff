@@ -1,3 +1,58 @@
+#ifndef GLMFF_IMPLEMENTATION
+    interface fmin
+        module procedure CAT(fmin2_,SCALAR_TYPE_KIND)
+        module procedure CAT(fmin3_,SCALAR_TYPE_KIND)
+        module procedure CAT(fmin4_,SCALAR_TYPE_KIND)
+    end interface fmin
+    interface fmax
+        module procedure CAT(fmax2_,SCALAR_TYPE_KIND)
+        module procedure CAT(fmax3_,SCALAR_TYPE_KIND)
+        module procedure CAT(fmax4_,SCALAR_TYPE_KIND)
+    end interface fmax
+    interface fclamp
+        module procedure CAT(fclamp_,SCALAR_TYPE_KIND)
+    end interface fclamp
+    interface clamp
+        module procedure CAT(clamp_tex_,SCALAR_TYPE_KIND)
+    end interface clamp
+    interface repeat
+        module procedure CAT(repeat_tex_,SCALAR_TYPE_KIND)
+    end interface repeat
+    interface mirrorClamp
+        module procedure CAT(mirrorClamp_tex_,SCALAR_TYPE_KIND)
+    end interface mirrorClamp
+    interface mirrorRepeat
+        module procedure CAT(mirrorRepeat_tex_,SCALAR_TYPE_KIND)
+    end interface mirrorRepeat
+    interface mix
+        module procedure CAT(mix_,SCALAR_TYPE_KIND)
+    end interface mix
+    interface step
+        module procedure CAT(step_,SCALAR_TYPE_KIND)
+    end interface step
+    interface smoothstep
+        module procedure CAT(smoothstep_,SCALAR_TYPE_KIND)
+    end interface smoothstep
+    interface fract
+        module procedure CAT(fract_,SCALAR_TYPE_KIND)
+    end interface fract
+    interface floatBitsToInt
+        module procedure CAT(floatBitsToInt_,SCALAR_TYPE_KIND)
+    end interface floatBitsToInt
+    interface isnan
+        module procedure CAT(isnan_,SCALAR_TYPE_KIND)
+    end interface isnan
+    interface isinf
+        module procedure CAT(isinf_,SCALAR_TYPE_KIND)
+    end interface isinf
+    interface frexp
+        module procedure CAT(frexp_,SCALAR_TYPE_KIND)
+    end interface frexp
+    interface ldexp
+        module procedure CAT(ldexp_,SCALAR_TYPE_KIND)
+    end interface ldexp
+#else
+
 elemental function CAT(fmin2_,SCALAR_TYPE_KIND)(a, b) result(res)
     implicit none
     SCALAR_TYPE_FULL, intent(in) :: a, b
@@ -139,7 +194,7 @@ elemental function CAT(mirrorRepeat_tex_,SCALAR_TYPE_KIND)(coords) result(res)
     SCALAR_TYPE_FULL, parameter :: two = CAT(2_,SCALAR_TYPE_KIND)
 
     absx = abs(coords)
-    floorx = floor(absx)
+    floorx = aint(absx)
     clampx = modulo(floorx, two)
     restx = absx - floorx
     mirrorx = clampx + restx
@@ -189,7 +244,11 @@ elemental function CAT(fract_,SCALAR_TYPE_KIND)(x) result(res)
     SCALAR_TYPE_FULL, intent(in) :: x
     SCALAR_TYPE_FULL :: res
 
-    res = x - floor(x, kind=SCALAR_TYPE_KIND)
+    SCALAR_TYPE_FULL :: t
+    SCALAR_TYPE_FULL, parameter :: one = CAT(1_,SCALAR_TYPE_KIND)
+
+    t = aint(x)
+    res = x - merge(t - one, t, x < t)
 end function
 
 elemental function CAT(floatBitsToInt_,SCALAR_TYPE_KIND)(x) result(res)
@@ -221,7 +280,8 @@ end function
 elemental subroutine CAT(frexp_,SCALAR_TYPE_KIND)(x, f, e)
     implicit none
     SCALAR_TYPE_FULL, intent(in) :: x
-    SCALAR_TYPE_FULL, intent(out) :: f, e
+    SCALAR_TYPE_FULL, intent(out) :: f
+    integer, intent(out) :: e
 
     f = fraction(x)
     e = exponent(x)
@@ -230,9 +290,10 @@ end subroutine
 elemental function CAT(ldexp_,SCALAR_TYPE_KIND)(x, e) result(res)
     implicit none
     SCALAR_TYPE_FULL, intent(in) :: x
-    integer(kind=CAT(int,SCALAR_TYPE_BIT_SIZE)), intent(in) :: e
+    integer, intent(in) :: e
     SCALAR_TYPE_FULL :: res
 
     res = scale(x, e)
 end function
 
+#endif

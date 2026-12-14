@@ -1,3 +1,42 @@
+#ifndef GLMFF_IMPLEMENTATION
+    interface sec
+        module procedure CAT(sec_,SCALAR_TYPE_KIND)
+    end interface sec
+    interface csc
+        module procedure CAT(csc_,SCALAR_TYPE_KIND)
+    end interface csc
+    interface cot
+        module procedure CAT(cot_,SCALAR_TYPE_KIND)
+    end interface cot
+    interface asec
+        module procedure CAT(asec_,SCALAR_TYPE_KIND)
+    end interface asec
+    interface acsc
+        module procedure CAT(acsc_,SCALAR_TYPE_KIND)
+    end interface acsc
+    interface acot
+        module procedure CAT(acot_,SCALAR_TYPE_KIND)
+    end interface acot
+    interface sech
+        module procedure CAT(sech_,SCALAR_TYPE_KIND)
+    end interface sech
+    interface csch
+        module procedure CAT(csch_,SCALAR_TYPE_KIND)
+    end interface csch
+    interface coth
+        module procedure CAT(coth_,SCALAR_TYPE_KIND)
+    end interface coth
+    interface asech
+        module procedure CAT(asech_,SCALAR_TYPE_KIND)
+    end interface asech
+    interface acsch
+        module procedure CAT(acsch_,SCALAR_TYPE_KIND)
+    end interface acsch
+    interface acoth
+        module procedure CAT(acoth_,SCALAR_TYPE_KIND)
+    end interface acoth
+#else
+
 elemental function CAT(sec_,SCALAR_TYPE_KIND)(x) result(res)
     implicit none
     SCALAR_TYPE_FULL, intent(in) :: x
@@ -116,3 +155,4 @@ elemental function CAT(acoth_,SCALAR_TYPE_KIND)(x) result(res)
     res = atanh(one / x)
 end function
 
+#endif

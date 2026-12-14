@@ -1,3 +1,16 @@
+#ifndef GLMFF_IMPLEMENTATION
+    interface determinant
+        module procedure CAT3(determinant_,MATRIX_TYPE_NAME,2x2)
+        module procedure CAT3(determinant_,MATRIX_TYPE_NAME,3x3)
+        module procedure CAT3(determinant_,MATRIX_TYPE_NAME,4x4)
+    end interface determinant
+    interface inverse
+        module procedure CAT3(inverse_,MATRIX_TYPE_NAME,2x2)
+        module procedure CAT3(inverse_,MATRIX_TYPE_NAME,3x3)
+        module procedure CAT3(inverse_,MATRIX_TYPE_NAME,4x4)
+    end interface inverse
+#else
+
 elemental function CAT3(determinant_,MATRIX_TYPE_NAME,2x2)(m) result(res)
     implicit none
     type(CAT(MATRIX_TYPE_NAME,2x2)), intent(in) :: m
@@ -137,9 +150,9 @@ elemental function CAT3(inverse_,MATRIX_TYPE_NAME,4x4)(m) result(res)
     vecs(:,4) = [ m%data(4,2), m%data(4,1), m%data(4,1), m%data(4,1) ]
 
     invs(:,1) = (vecs(:,2) * facs(:,1) - vecs(:,3) * facs(:,2) + vecs(:,4) * facs(:,3))
-    invs(:,2) = (vecs(:,1) * facs(:,1) - vecs(:,3) * facs(:,4) + vecs(:,4) * facs(:,4))
-    invs(:,3) = (vecs(:,1) * facs(:,2) - vecs(:,2) * facs(:,4) + vecs(:,4) * facs(:,5))
-    invs(:,4) = (vecs(:,1) * facs(:,3) - vecs(:,2) * facs(:,4) + vecs(:,3) * facs(:,5))
+    invs(:,2) = (vecs(:,1) * facs(:,1) - vecs(:,3) * facs(:,4) + vecs(:,4) * facs(:,5))
+    invs(:,3) = (vecs(:,1) * facs(:,2) - vecs(:,2) * facs(:,4) + vecs(:,4) * facs(:,6))
+    invs(:,4) = (vecs(:,1) * facs(:,3) - vecs(:,2) * facs(:,5) + vecs(:,3) * facs(:,6))
 
     res%data(:,1) = invs(:,1) * signA
     res%data(:,2) = invs(:,2) * signB
@@ -153,3 +166,4 @@ elemental function CAT3(inverse_,MATRIX_TYPE_NAME,4x4)(m) result(res)
     res%data = res%data * idet
 end function
 
+#endif

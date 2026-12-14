@@ -35,12 +35,16 @@ module glmff_mat4x3
 
     interface mat4x3
         module procedure mat4x3_diag
+        module procedure mat4x3_diag_int
+        module procedure mat4x3_diag_real64
         module procedure mat4x3_scalar
         module procedure mat4x3_col
     end interface mat4x3
 
     interface dmat4x3
         module procedure dmat4x3_diag
+        module procedure dmat4x3_diag_int
+        module procedure dmat4x3_diag_real32
         module procedure dmat4x3_scalar
         module procedure dmat4x3_col
     end interface dmat4x3

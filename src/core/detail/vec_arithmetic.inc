@@ -1,3 +1,28 @@
+#ifndef GLMFF_IMPLEMENTATION
+    interface operator(+)
+        module procedure CAT(pos_,VECTOR_TYPE_FULL)
+        module procedure CAT(add_,VECTOR_TYPE_FULL)
+        module procedure CAT(add_scalar_,VECTOR_TYPE_FULL)
+        module procedure CAT3(add_,VECTOR_TYPE_FULL,_scalar)
+    end interface operator(+)
+    interface operator(-)
+        module procedure CAT(neg_,VECTOR_TYPE_FULL)
+        module procedure CAT(sub_,VECTOR_TYPE_FULL)
+        module procedure CAT(sub_scalar_,VECTOR_TYPE_FULL)
+        module procedure CAT3(sub_,VECTOR_TYPE_FULL,_scalar)
+    end interface operator(-)
+    interface operator(*)
+        module procedure CAT(mul_,VECTOR_TYPE_FULL)
+        module procedure CAT(mul_scalar_,VECTOR_TYPE_FULL)
+        module procedure CAT3(mul_,VECTOR_TYPE_FULL,_scalar)
+    end interface operator(*)
+    interface operator(/)
+        module procedure CAT(div_,VECTOR_TYPE_FULL)
+        module procedure CAT(div_scalar_,VECTOR_TYPE_FULL)
+        module procedure CAT3(div_,VECTOR_TYPE_FULL,_scalar)
+    end interface operator(/)
+#else
+
 elemental function CAT(pos_,VECTOR_TYPE_FULL)(x) result(res)
     implicit none
     type(VECTOR_TYPE_FULL), intent(in) :: x
@@ -118,3 +143,4 @@ elemental function CAT3(div_,VECTOR_TYPE_FULL,_scalar)(a, s) result(res)
     res%data = a%data / s
 end function
 
+#endif

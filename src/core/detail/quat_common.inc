@@ -1,3 +1,28 @@
+#ifndef GLMFF_IMPLEMENTATION
+    interface mix
+        module procedure CAT(mix_,QUAT_TYPE_FULL)
+    end interface mix
+    interface lerp
+        module procedure CAT(lerp_,QUAT_TYPE_FULL)
+    end interface lerp
+    interface slerp
+        module procedure CAT(slerp_,QUAT_TYPE_FULL)
+        module procedure CAT(slerp_k_,QUAT_TYPE_FULL)
+    end interface slerp
+    interface conjugate
+        module procedure CAT(conjugate_,QUAT_TYPE_FULL)
+    end interface conjugate
+    interface inverse
+        module procedure CAT(inverse_,QUAT_TYPE_FULL)
+    end interface inverse
+    interface isnan
+        module procedure CAT(isnan_,QUAT_TYPE_FULL)
+    end interface isnan
+    interface isinf
+        module procedure CAT(isinf_,QUAT_TYPE_FULL)
+    end interface isinf
+#else
+
 pure function CAT(mix_,QUAT_TYPE_FULL)(x, y, a) result(res)
     implicit none
     type(QUAT_TYPE_FULL), intent(in) :: x, y
@@ -134,3 +159,4 @@ pure function CAT(isinf_,QUAT_TYPE_FULL)(x) result(res)
                 .not. ieee_is_finite(x%v) .and. .not. ieee_is_nan(x%v)]
 end function
 
+#endif

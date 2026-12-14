@@ -1,3 +1,15 @@
+#ifndef GLMFF_IMPLEMENTATION
+    interface angle
+        module procedure CAT(angle_,QUAT_TYPE_FULL)
+    end interface angle
+    interface axis
+        module procedure CAT(axis_,QUAT_TYPE_FULL)
+    end interface axis
+    interface angleAxis
+        module procedure CAT(angleAxis_,QUAT_TYPE_FULL)
+    end interface angleAxis
+#else
+
 pure function CAT(angle_,QUAT_TYPE_FULL)(x) result(res)
     implicit none
     type(QUAT_TYPE_FULL), intent(in) :: x
@@ -51,3 +63,4 @@ pure function CAT(angleAxis_,QUAT_TYPE_FULL)(angle, axis) result(res)
     res%v = axis%data * sin(angle * half)
 end function
 
+#endif

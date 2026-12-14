@@ -1,3 +1,18 @@
+#ifndef GLMFF_IMPLEMENTATION
+    interface distance
+        module procedure CAT(distance_,SCALAR_TYPE_KIND)
+    end interface distance
+    interface faceforward
+        module procedure CAT(faceforward_,SCALAR_TYPE_KIND)
+    end interface faceforward
+    interface reflect
+        module procedure CAT(reflect_,SCALAR_TYPE_KIND)
+    end interface reflect
+    interface refract
+        module procedure CAT(refract_,SCALAR_TYPE_KIND)
+    end interface refract
+#else
+
 elemental function CAT(distance_,SCALAR_TYPE_KIND)(p0, p1) result(res)
     implicit none
     SCALAR_TYPE_FULL, intent(in) :: p0, p1
@@ -41,3 +56,4 @@ elemental function CAT(refract_,SCALAR_TYPE_KIND)(I, N, eta) result(res)
     res = merge(eta*I - (eta*dot_value + sqrt(k))*N, zero, k >= zero)
 end function
 
+#endif

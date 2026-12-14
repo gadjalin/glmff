@@ -1,3 +1,12 @@
+#ifndef GLMFF_IMPLEMENTATION
+    interface to_mat3
+        module procedure CAT(QUAT_TYPE_FULL,_to_mat3)
+    end interface to_mat3
+    interface to_mat4
+        module procedure CAT(QUAT_TYPE_FULL,_to_mat4)
+    end interface to_mat4
+#else
+
 pure function CAT(QUAT_TYPE_FULL,_to_mat3)(qua) result(res)
     implicit none
     type(QUAT_TYPE_FULL), intent(in) :: qua
@@ -41,3 +50,4 @@ pure function CAT(QUAT_TYPE_FULL,_to_mat4)(qua) result(res)
     res%data(1:3,1:3) = tmp%data
 end function
 
+#endif

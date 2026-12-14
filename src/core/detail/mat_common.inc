@@ -1,3 +1,13 @@
+#ifndef GLMFF_IMPLEMENTATION
+    interface mix
+        module procedure CAT(mix_,MATRIX_TYPE_FULL)
+        module procedure CAT3(mix_,MATRIX_TYPE_FULL,_scalar)
+    end interface mix
+    interface abs
+        module procedure CAT(abs_,MATRIX_TYPE_FULL)
+    end interface abs
+#else
+
 elemental function CAT(mix_,MATRIX_TYPE_FULL)(x, y, a) result(res)
     implicit none
     type(MATRIX_TYPE_FULL), intent(in) :: x, y, a
@@ -27,3 +37,4 @@ elemental function CAT(abs_,MATRIX_TYPE_FULL)(x) result(res)
     res%data = abs(x%data)
 end function
 
+#endif

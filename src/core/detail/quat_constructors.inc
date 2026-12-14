@@ -1,3 +1,14 @@
+#ifndef GLMFF_IMPLEMENTATION
+    interface QUAT_TYPE_FULL
+        module procedure CAT(QUAT_TYPE_FULL,_scalar)
+        module procedure CAT(QUAT_TYPE_FULL,_scalar_vec)
+        module procedure CAT(QUAT_TYPE_FULL,_vec_vec)
+        module procedure CAT(QUAT_TYPE_FULL,_euler)
+        module procedure CAT(QUAT_TYPE_FULL,_mat3)
+        module procedure CAT(QUAT_TYPE_FULL,_mat4)
+    end interface QUAT_TYPE_FULL
+#else
+
 pure function CAT(QUAT_TYPE_FULL,_scalar)(w, x, y, z) result(qua)
     implicit none
     SCALAR_TYPE_FULL, intent(in) :: w, x, y, z
@@ -75,10 +86,10 @@ function CAT(QUAT_TYPE_FULL,_mat3)(mat) result(qua)
     SCALAR_TYPE_FULL, parameter :: half = CAT(0.5_,SCALAR_TYPE_KIND)
     SCALAR_TYPE_FULL, parameter :: quarter = CAT(0.25_,SCALAR_TYPE_KIND)
 
-    four_square_minus_one(1) = mat%data(1,1) - mat%data(2,2) - mat%data(3,3);
-    four_square_minus_one(2) = mat%data(2,2) - mat%data(1,1) - mat%data(3,3);
-    four_square_minus_one(3) = mat%data(3,3) - mat%data(1,1) - mat%data(2,2);
-    four_square_minus_one(4) = mat%data(1,1) + mat%data(2,2) + mat%data(3,3);
+    four_square_minus_one(1) = mat%data(1,1) + mat%data(2,2) + mat%data(3,3)
+    four_square_minus_one(2) = mat%data(1,1) - mat%data(2,2) - mat%data(3,3)
+    four_square_minus_one(3) = mat%data(2,2) - mat%data(1,1) - mat%data(3,3)
+    four_square_minus_one(4) = mat%data(3,3) - mat%data(1,1) - mat%data(2,2)
 
     max_loc = maxloc(four_square_minus_one, dim=1)
     max_val = sqrt(four_square_minus_one(max_loc) + one) * half
@@ -120,3 +131,4 @@ function CAT(QUAT_TYPE_FULL,_mat4)(mat) result(qua)
     qua = CAT(QUAT_TYPE_FULL,_mat3)(tmp)
 end function
 
+#endif

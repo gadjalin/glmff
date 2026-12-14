@@ -1,3 +1,27 @@
+#ifndef GLMFF_IMPLEMENTATION
+    interface dot
+        module procedure CAT(dot_,QUAT_TYPE_FULL)
+    end interface dot
+    interface operator(.dot.)
+        module procedure CAT(dot_,QUAT_TYPE_FULL)
+    end interface operator(.dot.)
+    interface length
+        module procedure CAT(length_,QUAT_TYPE_FULL)
+    end interface length
+    interface normalize
+        module procedure CAT(normalize_,QUAT_TYPE_FULL)
+    end interface normalize
+    interface cross
+        module procedure CAT(cross_,QUAT_TYPE_FULL)
+    end interface cross
+    interface operator(.cross.)
+        module procedure CAT(cross_,QUAT_TYPE_FULL)
+    end interface operator(.cross.)
+    interface rotate
+        module procedure CAT(rotate_,QUAT_TYPE_FULL)
+    end interface rotate
+#else
+
 pure function CAT(dot_,QUAT_TYPE_FULL)(x, y) result(res)
     implicit none
     type(QUAT_TYPE_FULL), intent(in) :: x, y
@@ -28,6 +52,7 @@ pure function CAT(normalize_,QUAT_TYPE_FULL)(q) result(res)
     if (lenq <= zero) then
         res%w = one
         res%v = zero
+        return
     end if
 
     ilenq = one / lenq
@@ -73,3 +98,4 @@ pure function CAT(rotate_,QUAT_TYPE_FULL)(q, angle, axis) result(res)
     res = q * res
 end function
 
+#endif

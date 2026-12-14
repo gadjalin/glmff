@@ -35,23 +35,32 @@ module glmff_vec3
     ! ----------------
 
     interface bvec3
-        module procedure bvec3_scalar
+        module procedure bvec3_comp
         module procedure bvec3_array
     end interface bvec3
 
     interface ivec3
-        module procedure ivec3_scalar
+        module procedure ivec3_comp
         module procedure ivec3_array
+        module procedure ivec3_int
+        module procedure ivec3_real32
+        module procedure ivec3_real64
     end interface ivec3
 
     interface vec3
-        module procedure vec3_scalar
+        module procedure vec3_comp
         module procedure vec3_array
+        module procedure vec3_int
+        module procedure vec3_real32
+        module procedure vec3_real64
     end interface vec3
 
     interface dvec3
-        module procedure dvec3_scalar
+        module procedure dvec3_comp
         module procedure dvec3_array
+        module procedure dvec3_int
+        module procedure dvec3_real32
+        module procedure dvec3_real64
     end interface dvec3
 
     contains

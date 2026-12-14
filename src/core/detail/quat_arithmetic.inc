@@ -1,3 +1,26 @@
+#ifndef GLMFF_IMPLEMENTATION
+    interface operator(+)
+        module procedure CAT(pos_,QUAT_TYPE_FULL)
+        module procedure CAT(add_,QUAT_TYPE_FULL)
+    end interface operator(+)
+    interface operator(-)
+        module procedure CAT(neg_,QUAT_TYPE_FULL)
+        module procedure CAT(sub_,QUAT_TYPE_FULL)
+    end interface operator(-)
+    interface operator(*)
+        module procedure CAT(mul_,QUAT_TYPE_FULL)
+        module procedure CAT3(mul_,QUAT_TYPE_FULL,_vec3)
+        module procedure CAT(mul_vec3_,QUAT_TYPE_FULL)
+        module procedure CAT3(mul_,QUAT_TYPE_FULL,_vec4)
+        module procedure CAT(mul_vec4_,QUAT_TYPE_FULL)
+        module procedure CAT3(mul_,QUAT_TYPE_FULL,_scalar)
+        module procedure CAT(mul_scalar_,QUAT_TYPE_FULL)
+    end interface operator(*)
+    interface operator(/)
+        module procedure CAT3(div_,QUAT_TYPE_FULL,_scalar)
+    end interface operator(/)
+#else
+
 pure function CAT(pos_,QUAT_TYPE_FULL)(qua) result(res)
     implicit none
     type(QUAT_TYPE_FULL), intent(in) :: qua
@@ -119,3 +142,4 @@ pure function CAT3(div_,QUAT_TYPE_FULL,_scalar)(lhs, scalar) result(res)
     res%v = lhs%v / scalar
 end function
 
+#endif
