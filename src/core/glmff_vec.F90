@@ -34,7 +34,7 @@ module glmff_vec
     ! -------------
 
     public :: length, distance, normalize, faceforward, reflect, refract
-    public :: abs, sign, mod, floor, ceil, fract, trunc, round
+    public :: abs, sign, mod, floor, ceil, fract, trunc, round, roundEven
     public :: clamp, min, max, mix, step, smoothstep, fma
     public :: isinf, isnan
 

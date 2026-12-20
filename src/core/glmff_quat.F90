@@ -29,7 +29,7 @@ module glmff_quat
     ! --- Conversion
     ! --------------
 
-    public :: to_mat3, to_mat4
+    public :: to_mat3, to_mat4, to_vec4
 
     ! -------------
     ! --- Operators

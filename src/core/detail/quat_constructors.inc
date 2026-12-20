@@ -73,7 +73,7 @@ pure function CAT(QUAT_TYPE_FULL,_euler)(angles) result(qua)
     qua%v(3) = c%data(1) * c%data(2) * s%data(3) - s%data(1) * s%data(2) * c%data(3)
 end function
 
-function CAT(QUAT_TYPE_FULL,_mat3)(mat) result(qua)
+pure function CAT(QUAT_TYPE_FULL,_mat3)(mat) result(qua)
     implicit none
     type(CAT(MATRIX_TYPE_NAME,3x3)), intent(in) :: mat
     type(QUAT_TYPE_FULL) :: qua
@@ -111,17 +111,15 @@ function CAT(QUAT_TYPE_FULL,_mat3)(mat) result(qua)
         qua%v = [ (mat%data(2,1) + mat%data(1,2)) * mult, &
                    max_val, &
                   (mat%data(3,2) + mat%data(2,3)) * mult ]
-    case (4)
+    case default
         qua%w = (mat%data(2,1) - mat%data(1,2)) * mult
         qua%v = [ (mat%data(1,3) + mat%data(3,1)) * mult, &
                   (mat%data(3,2) + mat%data(2,3)) * mult, &
                    max_val ]
-    case default
-        error stop
     end select
 end function
 
-function CAT(QUAT_TYPE_FULL,_mat4)(mat) result(qua)
+pure function CAT(QUAT_TYPE_FULL,_mat4)(mat) result(qua)
     implicit none
     type(CAT(MATRIX_TYPE_NAME,4x4)), intent(in) :: mat
     type(CAT(MATRIX_TYPE_NAME,3x3)) :: tmp

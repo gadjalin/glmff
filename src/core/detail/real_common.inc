@@ -36,6 +36,9 @@
     interface fract
         module procedure CAT(fract_,SCALAR_TYPE_KIND)
     end interface fract
+    interface roundEven
+        module procedure CAT(roundEven_,SCALAR_TYPE_KIND)
+    end interface roundEven
     interface floatBitsToInt
         module procedure CAT(floatBitsToInt_,SCALAR_TYPE_KIND)
     end interface floatBitsToInt
@@ -249,6 +252,21 @@ elemental function CAT(fract_,SCALAR_TYPE_KIND)(x) result(res)
 
     t = aint(x)
     res = x - merge(t - one, t, x < t)
+end function
+
+elemental function CAT(roundEven_,SCALAR_TYPE_KIND)(x) result(res)
+    implicit none
+    SCALAR_TYPE_FULL, intent(in) :: x
+    SCALAR_TYPE_FULL :: res
+
+    SCALAR_TYPE_FULL, parameter :: half = CAT(0.5_,SCALAR_TYPE_KIND)
+    SCALAR_TYPE_FULL, parameter :: two = CAT(2_,SCALAR_TYPE_KIND)
+
+    if (abs(x - aint(x)) == half) then
+        res = two * anint(x * half)
+    else
+        res = anint(x)
+    end if
 end function
 
 elemental function CAT(floatBitsToInt_,SCALAR_TYPE_KIND)(x) result(res)

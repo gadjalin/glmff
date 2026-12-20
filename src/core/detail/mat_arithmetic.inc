@@ -46,6 +46,15 @@
     end interface operator(/)
 #else
 
+#undef MAT_COLUMN
+#if MATRIX_TYPE_NCOL == 2
+#define MAT_COLUMN(A,X,J) A(:,1)*X(1,J) + A(:,2)*X(2,J)
+#elif MATRIX_TYPE_NCOL == 3
+#define MAT_COLUMN(A,X,J) A(:,1)*X(1,J) + A(:,2)*X(2,J) + A(:,3)*X(3,J)
+#else
+#define MAT_COLUMN(A,X,J) A(:,1)*X(1,J) + A(:,2)*X(2,J) + A(:,3)*X(3,J) + A(:,4)*X(4,J)
+#endif
+
 elemental function CAT(pos_,MATRIX_TYPE_FULL)(x) result(res)
     implicit none
     type(MATRIX_TYPE_FULL), intent(in) :: x
@@ -102,7 +111,8 @@ elemental function CAT3(mul_,MATRIX_TYPE_FULL,_mat2)(a, b) result(res)
     type(CAT3(MATRIX_TYPE_NAME,2x,MATRIX_TYPE_NCOL)), intent(in) :: b
     type(CAT3(MATRIX_TYPE_NAME,2x,MATRIX_TYPE_NROW)) :: res
 
-    res%data = matmul(a%data, b%data)
+    res%data(:,1) = MAT_COLUMN(a%data, b%data, 1)
+    res%data(:,2) = MAT_COLUMN(a%data, b%data, 2)
 end function
 
 elemental function CAT3(mul_,MATRIX_TYPE_FULL,_mat3)(a, b) result(res)
@@ -111,7 +121,9 @@ elemental function CAT3(mul_,MATRIX_TYPE_FULL,_mat3)(a, b) result(res)
     type(CAT3(MATRIX_TYPE_NAME,3x,MATRIX_TYPE_NCOL)), intent(in) :: b
     type(CAT3(MATRIX_TYPE_NAME,3x,MATRIX_TYPE_NROW)) :: res
 
-    res%data = matmul(a%data, b%data)
+    res%data(:,1) = MAT_COLUMN(a%data, b%data, 1)
+    res%data(:,2) = MAT_COLUMN(a%data, b%data, 2)
+    res%data(:,3) = MAT_COLUMN(a%data, b%data, 3)
 end function
 
 elemental function CAT3(mul_,MATRIX_TYPE_FULL,_mat4)(a, b) result(res)
@@ -120,7 +132,10 @@ elemental function CAT3(mul_,MATRIX_TYPE_FULL,_mat4)(a, b) result(res)
     type(CAT3(MATRIX_TYPE_NAME,4x,MATRIX_TYPE_NCOL)), intent(in) :: b
     type(CAT3(MATRIX_TYPE_NAME,4x,MATRIX_TYPE_NROW)) :: res
 
-    res%data = matmul(a%data, b%data)
+    res%data(:,1) = MAT_COLUMN(a%data, b%data, 1)
+    res%data(:,2) = MAT_COLUMN(a%data, b%data, 2)
+    res%data(:,3) = MAT_COLUMN(a%data, b%data, 3)
+    res%data(:,4) = MAT_COLUMN(a%data, b%data, 4)
 end function
 
 elemental function CAT3(mul_,MATRIX_TYPE_FULL,_scalar)(a, s) result(res)

@@ -42,7 +42,7 @@ elemental function CAT(rotate_,MATRIX_TYPE_NAME)(m, angle, axis) result(res)
 
     real(kind=SCALAR_TYPE_KIND) :: c, s
     type(CAT(VECTOR_TYPE_NAME,3)) :: u, tmp
-    type(CAT(MATRIX_TYPE_NAME,4x4)) :: rot
+    real(kind=SCALAR_TYPE_KIND), dimension(3,3) :: rot
     real(kind=SCALAR_TYPE_KIND), parameter :: one = CAT(1_,SCALAR_TYPE_KIND)
 
     c = cos(angle)
@@ -50,19 +50,22 @@ elemental function CAT(rotate_,MATRIX_TYPE_NAME)(m, angle, axis) result(res)
     u = normalize(axis)
     tmp = ((one - c) * u)
 
-    rot%data(1,1) = c + tmp%data(1) * u%data(1)
-    rot%data(2,1) =     tmp%data(1) * u%data(2) + s * u%data(3)
-    rot%data(3,1) =     tmp%data(1) * u%data(3) - s * u%data(2)
+    rot(1,1) = c + tmp%data(1) * u%data(1)
+    rot(2,1) =     tmp%data(1) * u%data(2) + s * u%data(3)
+    rot(3,1) =     tmp%data(1) * u%data(3) - s * u%data(2)
 
-    rot%data(1,2) =     tmp%data(2) * u%data(1) - s * u%data(3)
-    rot%data(2,2) = c + tmp%data(2) * u%data(2)
-    rot%data(3,2) =     tmp%data(2) * u%data(3) + s * u%data(1)
+    rot(1,2) =     tmp%data(2) * u%data(1) - s * u%data(3)
+    rot(2,2) = c + tmp%data(2) * u%data(2)
+    rot(3,2) =     tmp%data(2) * u%data(3) + s * u%data(1)
 
-    rot%data(1,3) =     tmp%data(3) * u%data(1) + s * u%data(2)
-    rot%data(2,3) =     tmp%data(3) * u%data(2) - s * u%data(1)
-    rot%data(3,3) = c + tmp%data(3) * u%data(3)
+    rot(1,3) =     tmp%data(3) * u%data(1) + s * u%data(2)
+    rot(2,3) =     tmp%data(3) * u%data(2) - s * u%data(1)
+    rot(3,3) = c + tmp%data(3) * u%data(3)
 
-    res%data = matmul(m%data, rot%data)
+    res%data(:,1) = m%data(:,1)*rot(1,1) + m%data(:,2)*rot(2,1) + m%data(:,3)*rot(3,1)
+    res%data(:,2) = m%data(:,1)*rot(1,2) + m%data(:,2)*rot(2,2) + m%data(:,3)*rot(3,2)
+    res%data(:,3) = m%data(:,1)*rot(1,3) + m%data(:,2)*rot(2,3) + m%data(:,3)*rot(3,3)
+    res%data(:,4) = m%data(:,4)
 end function
 
 elemental function CAT(scale_,MATRIX_TYPE_NAME)(m, v) result(res)

@@ -14,7 +14,7 @@ module glmff_scalar
 
     public :: fmin, fmax, sign, clamp, fclamp
     public :: repeat, mirrorClamp, mirrorRepeat
-    public :: mix, fma, step, smoothstep, fract
+    public :: mix, fma, step, smoothstep, fract, roundEven
     public :: floatBitsToInt, intBitsToFloat
     public :: isinf, isnan, frexp, ldexp
 

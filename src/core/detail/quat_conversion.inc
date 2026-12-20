@@ -5,7 +5,19 @@
     interface to_mat4
         module procedure CAT(QUAT_TYPE_FULL,_to_mat4)
     end interface to_mat4
+    interface to_vec4
+        module procedure CAT(QUAT_TYPE_FULL,_to_vec4)
+    end interface to_vec4
 #else
+
+pure function CAT(QUAT_TYPE_FULL,_to_vec4)(qua) result(res)
+    implicit none
+    type(QUAT_TYPE_FULL), intent(in) :: qua
+    type(CAT(VECTOR_TYPE_NAME,4)) :: res
+
+    res%data(1:3) = qua%v
+    res%data(4) = qua%w
+end function
 
 pure function CAT(QUAT_TYPE_FULL,_to_mat3)(qua) result(res)
     implicit none

@@ -77,7 +77,9 @@ elemental function CAT(normalize_,VECTOR_TYPE_FULL)(x) result(res)
     type(VECTOR_TYPE_FULL), intent(in) :: x
     type(VECTOR_TYPE_FULL) :: res
 
-    res%data = x%data / length(x)
+    SCALAR_TYPE_FULL, parameter :: one = CAT(1_,SCALAR_TYPE_KIND)
+
+    res%data = x%data * (one / length(x))
 end function
 
 elemental function CAT(faceforward_,VECTOR_TYPE_FULL)(N, I, Nref) result(res)

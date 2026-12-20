@@ -14,6 +14,9 @@
     interface round
         module procedure CAT(round_,VECTOR_TYPE_FULL)
     end interface round
+    interface roundEven
+        module procedure CAT(roundEven_,VECTOR_TYPE_FULL)
+    end interface roundEven
     interface mix
         module procedure CAT(mix_,VECTOR_TYPE_FULL)
         module procedure CAT3(mix_,VECTOR_TYPE_FULL,_scalar)
@@ -87,6 +90,17 @@ elemental function CAT(round_,VECTOR_TYPE_FULL)(x) result(res)
     type(VECTOR_TYPE_FULL) :: res
 
     res%data = anint(x%data)
+end function
+
+elemental function CAT(roundEven_,VECTOR_TYPE_FULL)(x) result(res)
+    implicit none
+    type(VECTOR_TYPE_FULL), intent(in) :: x
+    type(VECTOR_TYPE_FULL) :: res
+
+    SCALAR_TYPE_FULL, parameter :: half = CAT(0.5_,SCALAR_TYPE_KIND)
+    SCALAR_TYPE_FULL, parameter :: two = CAT(2_,SCALAR_TYPE_KIND)
+
+    res%data = merge(two * anint(x%data * half), anint(x%data), abs(x%data - aint(x%data)) == half)
 end function
 
 elemental function CAT(mix_,VECTOR_TYPE_FULL)(x, y, a) result(res)
