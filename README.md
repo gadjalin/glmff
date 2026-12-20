@@ -74,6 +74,18 @@ The object files of glmff are linked directly into `my_target`, so only link
 glmff to the final executable (or a single library).
 Linking it to several targets that end up in the same executable will result in duplicate symbols.
 
+### Clip space
+
+By default, `perspective`, `ortho`, `frustum`, `lookAt`, ... use OpenGL's
+conventions: right-handed coordinates and a [-1, 1] depth range.
+These defaults can be changed before adding glmff:
+```cmake
+SET(GLMFF_FORCE_LEFT_HANDED ON)
+SET(GLMFF_FORCE_DEPTH_ZERO_TO_ONE ON) # e.g. Vulkan, or glClipControl
+ADD_SUBDIRECTORY(path_to_glmff)
+```
+The explicit variants (`perspectiveRH_NO`, `orthoLH_ZO`, ...) are always available.
+
 ### Performance
 
 Many procedures of glmff are small, and calling them costs more than the
@@ -94,4 +106,8 @@ Compiling with a higher limit (e.g. `--param=max-inline-insns-auto=200` on GCC) 
  - GLFW bindings: [glf90w](https://github.com/gadjalin/glf90w)
  - OpenGL bindings: [glad-fortran](https://github.com/gadjalin/glad-fortran)
  - OpenGL Mathematics: [glmff](https://github.com/gadjalin/glmff)
+
+## License
+
+See [LICENSE](/LICENSE).
 

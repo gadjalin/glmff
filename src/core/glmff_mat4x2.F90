@@ -29,31 +29,13 @@ module glmff_mat4x2
              0.0d0, 0.0d0], [2,4])
     end type dmat4x2
 
-    ! ----------------
-    ! --- Constructors
-    ! ----------------
-
-    interface mat4x2
-        module procedure mat4x2_diag
-        module procedure mat4x2_diag_int
-        module procedure mat4x2_diag_real64
-        module procedure mat4x2_scalar
-        module procedure mat4x2_col
-    end interface mat4x2
-
-    interface dmat4x2
-        module procedure dmat4x2_diag
-        module procedure dmat4x2_diag_int
-        module procedure dmat4x2_diag_real32
-        module procedure dmat4x2_scalar
-        module procedure dmat4x2_col
-    end interface dmat4x2
-
-    contains
-
 #define MATRIX_TYPE_NCOL 4
 #define MATRIX_TYPE_NROW 2
 #include "detail/mat_type_impl.inc"
 
-end module glmff_mat4x2
+    contains
 
+#define GLMFF_IMPLEMENTATION
+#include "detail/mat_type_impl.inc"
+
+end module glmff_mat4x2

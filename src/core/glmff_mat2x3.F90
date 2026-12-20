@@ -25,31 +25,13 @@ module glmff_mat2x3
              0.0d0, 1.0d0, 0.0d0], [3,2])
     end type dmat2x3
 
-    ! ----------------
-    ! --- Constructors
-    ! ----------------
-
-    interface mat2x3
-        module procedure mat2x3_diag
-        module procedure mat2x3_diag_int
-        module procedure mat2x3_diag_real64
-        module procedure mat2x3_scalar
-        module procedure mat2x3_col
-    end interface mat2x3
-
-    interface dmat2x3
-        module procedure dmat2x3_diag
-        module procedure dmat2x3_diag_int
-        module procedure dmat2x3_diag_real32
-        module procedure dmat2x3_scalar
-        module procedure dmat2x3_col
-    end interface dmat2x3
-
-    contains
-
 #define MATRIX_TYPE_NCOL 2
 #define MATRIX_TYPE_NROW 3
 #include "detail/mat_type_impl.inc"
 
-end module glmff_mat2x3
+    contains
 
+#define GLMFF_IMPLEMENTATION
+#include "detail/mat_type_impl.inc"
+
+end module glmff_mat2x3

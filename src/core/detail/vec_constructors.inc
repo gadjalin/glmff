@@ -1,3 +1,10 @@
+#ifndef GLMFF_IMPLEMENTATION
+    interface VECTOR_TYPE_FULL
+        module procedure CAT(VECTOR_TYPE_FULL,_comp)
+        module procedure CAT(VECTOR_TYPE_FULL,_array)
+    end interface VECTOR_TYPE_FULL
+#else
+
 #if VECTOR_TYPE_SIZE == 2
 pure function CAT(VECTOR_TYPE_FULL,_comp)(x, y) result(vec)
     implicit none
@@ -32,3 +39,4 @@ pure function CAT(VECTOR_TYPE_FULL,_array)(data) result(vec)
     vec%data = data
 end function
 
+#endif

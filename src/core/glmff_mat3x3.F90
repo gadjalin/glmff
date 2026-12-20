@@ -27,31 +27,13 @@ module glmff_mat3x3
              0.0d0, 0.0d0, 1.0d0], [3,3])
     end type dmat3x3
 
-    ! ----------------
-    ! --- Constructors
-    ! ----------------
-
-    interface mat3x3
-        module procedure mat3x3_diag
-        module procedure mat3x3_diag_int
-        module procedure mat3x3_diag_real64
-        module procedure mat3x3_scalar
-        module procedure mat3x3_col
-    end interface mat3x3
-
-    interface dmat3x3
-        module procedure dmat3x3_diag
-        module procedure dmat3x3_diag_int
-        module procedure dmat3x3_diag_real32
-        module procedure dmat3x3_scalar
-        module procedure dmat3x3_col
-    end interface dmat3x3
-
-    contains
-
 #define MATRIX_TYPE_NCOL 3
 #define MATRIX_TYPE_NROW 3
 #include "detail/mat_type_impl.inc"
 
-end module glmff_mat3x3
+    contains
 
+#define GLMFF_IMPLEMENTATION
+#include "detail/mat_type_impl.inc"
+
+end module glmff_mat3x3

@@ -1,3 +1,13 @@
+#ifndef GLMFF_IMPLEMENTATION
+    interface MATRIX_TYPE_FULL
+        module procedure CAT(MATRIX_TYPE_FULL,_diag)
+        module procedure CAT(MATRIX_TYPE_FULL,_diag_int)
+        module procedure CAT3(MATRIX_TYPE_FULL,_diag_,OTHER_REAL_KIND)
+        module procedure CAT(MATRIX_TYPE_FULL,_scalar)
+        module procedure CAT(MATRIX_TYPE_FULL,_col)
+    end interface MATRIX_TYPE_FULL
+#else
+
 pure function CAT(MATRIX_TYPE_FULL,_diag)(s) result(mat)
     implicit none
     SCALAR_TYPE_FULL, intent(in) :: s
@@ -186,3 +196,4 @@ pure function CAT(MATRIX_TYPE_FULL,_col)( &
 #endif
 end function
 
+#endif
