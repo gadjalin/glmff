@@ -99,11 +99,12 @@ end function
 
 #undef SOURCE_TYPE_NAME
 #undef SOURCE_TYPE_ID
-#if VECTOR_TYPE_ID == 0
 #define SOURCE_TYPE_NAME bvec
 #define SOURCE_TYPE_ID 0
 #include "vec_from_vectors.inc"
-#else
+
+#undef SOURCE_TYPE_NAME
+#undef SOURCE_TYPE_ID
 #define SOURCE_TYPE_NAME ivec
 #define SOURCE_TYPE_ID 1
 #include "vec_from_vectors.inc"
@@ -119,4 +120,3 @@ end function
 #define SOURCE_TYPE_NAME dvec
 #define SOURCE_TYPE_ID 3
 #include "vec_from_vectors.inc"
-#endif

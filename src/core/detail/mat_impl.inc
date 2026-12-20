@@ -1,3 +1,4 @@
+#undef MATRIX_TYPE_ID
 #undef SCALAR_TYPE_FULL
 #undef SCALAR_TYPE_KIND
 #undef SCALAR_TYPE_BIT_SIZE
@@ -14,12 +15,15 @@
 #define COL_TYPE_FULL CAT(VECTOR_TYPE_NAME,MATRIX_TYPE_NROW)
 #define ROW_TYPE_FULL CAT(VECTOR_TYPE_NAME,MATRIX_TYPE_NCOL)
 #define MATRIX_TYPE_FULL CAT4(MATRIX_TYPE_NAME,MATRIX_TYPE_NCOL,x,MATRIX_TYPE_NROW)
+#define MATRIX_TYPE_ID 0
 #include "mat_conversion.inc"
 #include "mat_arithmetic.inc"
 #include "mat_comparison.inc"
 #include "mat_common.inc"
 #include "mat_extra.inc"
+#include "mat_matrix_constructors.inc"
 
+#undef MATRIX_TYPE_ID
 #undef SCALAR_TYPE_FULL
 #undef SCALAR_TYPE_KIND
 #undef SCALAR_TYPE_BIT_SIZE
@@ -36,9 +40,10 @@
 #define COL_TYPE_FULL CAT(VECTOR_TYPE_NAME,MATRIX_TYPE_NROW)
 #define ROW_TYPE_FULL CAT(VECTOR_TYPE_NAME,MATRIX_TYPE_NCOL)
 #define MATRIX_TYPE_FULL CAT4(MATRIX_TYPE_NAME,MATRIX_TYPE_NCOL,x,MATRIX_TYPE_NROW)
+#define MATRIX_TYPE_ID 1
 #include "mat_conversion.inc"
 #include "mat_arithmetic.inc"
 #include "mat_comparison.inc"
 #include "mat_common.inc"
 #include "mat_extra.inc"
-
+#include "mat_matrix_constructors.inc"

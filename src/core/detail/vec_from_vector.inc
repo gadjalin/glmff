@@ -12,8 +12,13 @@ elemental function CAT3(VECTOR_TYPE_FULL,_from_,SOURCE_TYPE_FULL)(v) result(vec)
     type(SOURCE_TYPE_FULL), intent(in) :: v
     type(VECTOR_TYPE_FULL) :: vec
 
-#if VECTOR_TYPE_ID == 0
+#if VECTOR_TYPE_ID == 0 && SOURCE_TYPE_ID == 0
     vec%data = v%data(1:VECTOR_TYPE_SIZE)
+#elif VECTOR_TYPE_ID == 0
+    vec%data = v%data(1:VECTOR_TYPE_SIZE) /= 0
+#elif SOURCE_TYPE_ID == 0
+    vec%data = merge(SCALAR_CONVERT(1, kind=SCALAR_TYPE_KIND), SCALAR_CONVERT(0, kind=SCALAR_TYPE_KIND), &
+                     v%data(1:VECTOR_TYPE_SIZE))
 #else
     vec%data = SCALAR_CONVERT(v%data(1:VECTOR_TYPE_SIZE), kind=SCALAR_TYPE_KIND)
 #endif
